@@ -8,9 +8,10 @@ import tomllib
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
+VERSION = "0.2.0"
 CELLS = {
     "forge1201": ("forge-1.20.1", "mods.toml", 15, 28),
-    "neoforge1211": ("neoforge-1.21.1", "neoforge.mods.toml", 48, 20),
+    "neoforge1211": ("neoforge-1.21.1", "neoforge.mods.toml", 48, 21),
 }
 
 
@@ -20,7 +21,7 @@ def build(cell_name, output_dir):
     metadata = cell / "src/META-INF" / metadata_name
     mod = tomllib.loads(metadata.read_text())["mods"][0]
     if (mod["modId"], mod["version"], mod["displayName"]) != (
-        "relics_emc", "0.1.0", "EMC for Relics"
+        "relics_emc", VERSION, "EMC for Relics"
     ):
         raise ValueError("Unexpected mod metadata")
     pack = cell / "src/pack.mcmeta"
@@ -48,7 +49,7 @@ def build(cell_name, output_dir):
         "data/relics_emc/pe_custom_conversions/relics_emc.json": conversion.read_bytes(),
     }
     output_dir.mkdir(parents=True, exist_ok=True)
-    output = output_dir / f"emc-for-relics-0.1.0+{suffix}.jar"
+    output = output_dir / f"emc-for-relics-{VERSION}+{suffix}.jar"
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as jar:
         for name, data in sorted(entries.items()):
             info = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))

@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="relics_emc"
-version="0.1.0"
+version="0.2.0"
 displayName="EMC for Relics"
 authors="KURONAMI"
 description='''Same base EMC for trained Relics; ProjectE reproduction returns a fresh default-state relic.'''
@@ -19,20 +19,20 @@ side="BOTH"
 [[dependencies.relics_emc]]
 modId="neoforge"
 type="required"
-versionRange="[21.1.119,)"
+versionRange="[21.1,)"
 ordering="NONE"
 side="BOTH"
 
 [[dependencies.relics_emc]]
 modId="projecte"
 type="required"
-versionRange="[1.1.0]"
+versionRange="[1.1.0,)"
 ordering="AFTER"
 side="BOTH"
 
 [[dependencies.relics_emc]]
 modId="relics"
 type="required"
-versionRange="[0.12.8]"
+versionRange="[0.12.14,)"
 ordering="AFTER"
 side="BOTH"

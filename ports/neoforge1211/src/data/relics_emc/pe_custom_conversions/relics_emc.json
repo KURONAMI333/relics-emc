@@ -100,6 +100,11 @@
         "type": "projecte:item",
         "emc_value": 16384,
         "id": "relics:shield_of_retaliation"
+      },
+      {
+        "type": "projecte:item",
+        "emc_value": 32768,
+        "id": "relics:astral_satchel"
       }
     ]
   }
